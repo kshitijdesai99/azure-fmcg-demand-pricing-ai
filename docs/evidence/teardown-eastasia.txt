@@ -1,0 +1,1 @@
+Verified rg-fmcg-smoke-20261214ea is deleted and az resource list returned zero active resources for it.

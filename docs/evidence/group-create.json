@@ -1,0 +1,13 @@
+{
+  "id": "/subscriptions/<subscription-id>/resourceGroups/rg-fmcg-smoke-20261214",
+  "location": "eastus",
+  "managedBy": null,
+  "name": "rg-fmcg-smoke-20261214",
+  "properties": {
+    "provisioningState": "Succeeded"
+  },
+  "tags": {
+    "workload": "azure-fmcg-smoke"
+  },
+  "type": "Microsoft.Resources/resourceGroups"
+}

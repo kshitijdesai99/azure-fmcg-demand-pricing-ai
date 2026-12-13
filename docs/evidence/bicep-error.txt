@@ -1,0 +1,11 @@
+Command: az deployment group create --resource-group rg-fmcg-smoke-20261214 --name fmcg --template-file infra/main.bicep --parameters @<out-of-repo-tmp-json>
+Result: Exit code 1 (no resources deployed)
+
+ERROR: {"code": "InvalidTemplateDeployment", "message": "The template deployment failed with multiple errors. Please see details for more information."}
+
+Inner Errors:
+- target: fmcglake2mr5mwszqu2zw (RequestDisallowedByAzure): Resource 'fmcglake2mr5mwszqu2zw' was disallowed by Azure: This policy maintains a set of best available regions where your subscription can deploy resources. The objective of this policy is to ensure that your subscription has full access to Azure services with optimal performance. Should you need additional or different regions, contact support..
+- target: fmcg-2mr5mwszqu2zw (RequestDisallowedByAzure)
+- target: fmcg-syn-2mr5mwszqu2zw (RequestDisallowedByAzure)
+- target: fmcgml2mr5mwszqu2zw (RequestDisallowedByAzure)
+- target: small (RequestDisallowedByAzure)

@@ -1,0 +1,34 @@
+[
+  {
+    "contentLength": 640451,
+    "name": "features/features.parquet/part-00000-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 622036,
+    "name": "features/features.parquet/part-00001-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 622217,
+    "name": "features/features.parquet/part-00002-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 638449,
+    "name": "features/features.parquet/part-00003-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 631659,
+    "name": "features/features.parquet/part-00004-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 651359,
+    "name": "features/features.parquet/part-00005-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 626013,
+    "name": "features/features.parquet/part-00006-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  },
+  {
+    "contentLength": 730271,
+    "name": "features/features.parquet/part-00007-ad4b2f2f-ce79-4644-9956-4aac019a8755-c000.snappy.parquet"
+  }
+]

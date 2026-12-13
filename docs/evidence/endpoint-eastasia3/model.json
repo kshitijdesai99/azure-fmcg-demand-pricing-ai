@@ -1,0 +1,5 @@
+{
+  "name": "fmcg-model",
+  "type": "mlflow_model",
+  "version": "1"
+}

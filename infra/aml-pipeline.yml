@@ -1,0 +1,43 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+display_name: FMCG forecast and promo-lift
+experiment_name: fmcg-smoke
+settings:
+  default_compute: azureml:cpu-smoke
+  force_rerun: true
+inputs:
+  features:
+    type: uri_folder
+    mode: ro_mount
+outputs:
+  training:
+    type: uri_folder
+    mode: rw_mount
+jobs:
+  train:
+    type: command
+    component:
+      type: command
+      code: ..
+      inputs:
+        features:
+          type: uri_folder
+      outputs:
+        training:
+          type: uri_folder
+      command: >-
+        python -m pip install '.[azure]' &&
+        python -m src.models.train
+        --features ${{inputs.features}}
+        --output-dir ${{outputs.training}}
+      environment:
+        image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+        conda_file: conda.yml
+    inputs:
+      features: ${{parent.inputs.features}}
+    outputs:
+      training: ${{parent.outputs.training}}
+    identity:
+      type: managed
+    limits:
+      timeout: 4500

@@ -1,0 +1,2 @@
+Synapse Spark batch 0
+Synapse Spark batch 0 succeeded.

@@ -1,0 +1,17 @@
+[
+  {
+    "displayName": "Allowed resource deployment regions",
+    "name": "sys.regionrestriction",
+    "parameters": {
+      "listOfAllowedLocations": {
+        "value": [
+          "japaneast",
+          "indonesiacentral",
+          "eastasia",
+          "koreacentral",
+          "malaysiawest"
+        ]
+      }
+    }
+  }
+]

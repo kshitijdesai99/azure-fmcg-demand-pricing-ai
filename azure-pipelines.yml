@@ -1,0 +1,86 @@
+trigger:
+  branches:
+    include: [main]
+
+pr:
+  branches:
+    include: [main]
+
+parameters:
+  - name: runAzureSmoke
+    displayName: Run the approved AML smoke pipeline
+    type: boolean
+    default: false
+  - name: serviceConnection
+    displayName: Azure Resource Manager service connection
+    type: string
+    default: ''
+  - name: resourceGroup
+    type: string
+    default: ''
+  - name: workspace
+    type: string
+    default: ''
+  - name: featuresUri
+    type: string
+    default: ''
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Verify
+    jobs:
+      - job: Test
+        timeoutInMinutes: 20
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.10'
+          - task: JavaToolInstaller@0
+            inputs:
+              versionSpec: '17'
+              jdkArchitectureOption: x64
+              jdkSourceOption: PreInstalled
+          - bash: |
+              set -euo pipefail
+              python -m pip install -e '.[test]'
+              python -m ruff check .
+              python -m pytest
+            displayName: Lint and test
+            env:
+              SPARK_LOCAL_IP: 127.0.0.1
+          - bash: |
+              set -euo pipefail
+              az bicep build --file infra/main.bicep --stdout >/dev/null
+              docker build --tag fmcg-ci:$(Build.BuildId) .
+            displayName: Compile IaC and build the Docker image
+
+  - ${{ if eq(parameters.runAzureSmoke, true) }}:
+      - stage: AzureSmoke
+        dependsOn: Verify
+        condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+        jobs:
+          - deployment: Train
+            environment: fmcg-smoke
+            timeoutInMinutes: 100
+            cancelTimeoutInMinutes: 5
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                    - task: AzureCLI@2
+                      displayName: Run Azure ML training pipeline
+                      inputs:
+                        azureSubscription: ${{ parameters.serviceConnection }}
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: |
+                          set -euo pipefail
+                          az extension add --name ml --yes --only-show-errors
+                          bash scripts/submit-aml.sh "$FMCG_GROUP" "$FMCG_WORKSPACE" "$FMCG_FEATURES"
+                      env:
+                        FMCG_GROUP: ${{ parameters.resourceGroup }}
+                        FMCG_WORKSPACE: ${{ parameters.workspace }}
+                        FMCG_FEATURES: ${{ parameters.featuresUri }}

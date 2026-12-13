@@ -1,0 +1,30 @@
+{
+  "lakeAccount": {
+    "type": "String",
+    "value": "fmcglakesj7puxmiej3jm"
+  },
+  "lakeFilesystem": {
+    "type": "String",
+    "value": "retail"
+  },
+  "mlCompute": {
+    "type": "String",
+    "value": "cpu-smoke"
+  },
+  "mlWorkspace": {
+    "type": "String",
+    "value": "fmcg-ml-sj7puxmiej3jm"
+  },
+  "serverlessSqlHost": {
+    "type": "String",
+    "value": "fmcg-syn-sj7puxmiej3jm-ondemand.sql.azuresynapse.net"
+  },
+  "sparkPool": {
+    "type": "String",
+    "value": "small"
+  },
+  "synapseWorkspace": {
+    "type": "String",
+    "value": "fmcg-syn-sj7puxmiej3jm"
+  }
+}
